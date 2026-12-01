@@ -1,0 +1,57 @@
+// login.js - js da página de login (login.html)
+// ATENÇÃO: é só uma simulação. Login de verdade precisa de um servidor
+// pra conferir a senha, e senha nunca deve ser guardada no navegador.
+
+// botão de mostrar/ocultar senha: cada botão guarda em data-alvo o id do campo
+document.querySelectorAll("button[data-alvo]").forEach(botao => {
+  botao.addEventListener("click", () => {
+    const campo = document.getElementById(botao.dataset.alvo);
+    const mostrando = campo.type === "text";
+    campo.type = mostrando ? "password" : "text";
+    botao.textContent = mostrando ? "Mostrar" : "Ocultar";
+    botao.setAttribute("aria-label", mostrando ? "Mostrar senha" : "Ocultar senha");
+    botao.setAttribute("aria-pressed", !mostrando);
+  });
+});
+
+// validação dos formulários (mesma ideia do site principal)
+function validarFormulario(form, mensagem, textoOk) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      mensagem.textContent = "";
+      form.querySelector(":invalid").focus();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    mensagem.textContent = textoOk;
+    mensagem.className = "mt-3 mb-0 valid-feedback d-block";
+  });
+}
+validarFormulario(document.getElementById("form-login"), document.getElementById("msg-login"), "Login simulado com sucesso. Nenhum dado foi enviado.");
+validarFormulario(document.getElementById("form-criar"), document.getElementById("msg-criar"), "Conta simulada criada. Nenhum dado foi enviado.");
+
+// "repita a senha" tem que ser igual à senha
+// setCustomValidity deixa o campo inválido enquanto os dois forem diferentes
+const senha = document.getElementById("n-senha");
+const senha2 = document.getElementById("n-senha2");
+
+function conferirSenhas() {
+  if (senha.value === senha2.value) {
+    senha2.setCustomValidity("");
+  } else {
+    senha2.setCustomValidity("As senhas precisam ser iguais.");
+  }
+}
+senha.addEventListener("input", conferirSenhas);
+senha2.addEventListener("input", conferirSenhas);
+
+// esqueci minha senha (não funciona de verdade, é demonstração)
+document.getElementById("esqueci").addEventListener("click", e => {
+  e.preventDefault();
+  const msg = document.getElementById("msg-login");
+  msg.textContent = "Recuperação de senha não está ativa nesta versão de demonstração.";
+  msg.className = "mt-3 mb-0";
+});
