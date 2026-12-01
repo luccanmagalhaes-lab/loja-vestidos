@@ -1,0 +1,229 @@
+// principal.js - js da página principal (index.html)
+// precisa do produtos.js carregado antes
+
+const DESCONTO_PIX = 0.10; // 10% no pix
+const PARCELAS = 3;        // parcelamento em 3x
+
+// formata o preço: 489.9 vira "R$ 489,90"
+function moeda(valor) {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// pega os elementos da página
+const lista = document.getElementById("lista");
+const busca = document.getElementById("busca");
+const filtroTamanho = document.getElementById("f-tamanho");
+const filtroCor = document.getElementById("f-cor");
+const filtroOrdem = document.getElementById("f-ordem");
+const filtroPreco = document.getElementById("f-preco");
+
+let categoriaAtual = ""; // categoria da aba escolhida ("" = todas)
+let carrinho = [];       // lista de { id, qtd }
+
+// ---------- pesquisa ----------
+
+// coloca nos selects as opções que existem nos produtos, sem repetir
+function preencherSelect(select, campo) {
+  const valores = [...new Set(produtos.map(p => p[campo]))].sort();
+  valores.forEach(v => {
+    select.innerHTML += `<option value="${v}">${v}</option>`;
+  });
+}
+
+// mostra só os vestidos que passam nos filtros
+function mostrarProdutos() {
+  const texto = busca.value.trim().toLowerCase();
+  const maximo = Number(filtroPreco.value);
+  document.getElementById("preco-valor").textContent = moeda(maximo);
+
+  const filtrados = produtos.filter(p =>
+    (categoriaAtual === "" || p.categoria === categoriaAtual) &&
+    (filtroTamanho.value === "" || p.tamanho === filtroTamanho.value) &&
+    (filtroCor.value === "" || p.cor === filtroCor.value) &&
+    p.preco <= maximo &&
+    (p.nome + " " + p.categoria + " " + p.cor).toLowerCase().includes(texto)
+  );
+
+  // ordenar por preço
+  if (filtroOrdem.value === "menor") filtrados.sort((a, b) => a.preco - b.preco);
+  if (filtroOrdem.value === "maior") filtrados.sort((a, b) => b.preco - a.preco);
+
+  document.getElementById("resultado").textContent =
+    filtrados.length === 1 ? "1 vestido encontrado." : filtrados.length + " vestidos encontrados.";
+
+  lista.innerHTML = "";
+
+  if (filtrados.length === 0) {
+    lista.innerHTML = '<p class="text-body-secondary">Nenhum vestido com esses filtros. Tente limpar os filtros.</p>';
+    return;
+  }
+
+  // um cartão (card do bootstrap) pra cada vestido
+  filtrados.forEach(p => {
+    const etiqueta = p.novo ? '<span class="badge etiqueta-novo">Novo</span>' : "";
+    lista.innerHTML += `
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <article class="card card-produto h-100">
+          <img src="${p.imagem}" class="card-img-top" alt="${p.nome}, vestido ${p.categoria.toLowerCase()} na cor ${p.cor.toLowerCase()}" loading="lazy">
+          <div class="card-body d-flex flex-column">
+            <h3 class="h5 card-title">${p.nome} ${etiqueta}</h3>
+            <p class="detalhe mb-1">${p.categoria} · Tam. ${p.tamanho} · ${p.cor}</p>
+            <p class="preco mb-0">${moeda(p.preco)}</p>
+            <p class="detalhe">ou ${PARCELAS}x de ${moeda(p.preco / PARCELAS)}</p>
+            <button type="button" class="btn btn-vinho mt-auto" data-id="${p.id}">
+              Adicionar <span class="visually-hidden">${p.nome} </span>ao carrinho
+            </button>
+          </div>
+        </article>
+      </div>`;
+  });
+}
+
+// abas de categoria
+const abas = document.querySelectorAll("#abas .nav-link");
+abas.forEach(aba => {
+  aba.addEventListener("click", () => {
+    abas.forEach(a => {
+      a.classList.remove("active");
+      a.setAttribute("aria-selected", "false");
+    });
+    aba.classList.add("active");
+    aba.setAttribute("aria-selected", "true");
+    categoriaAtual = aba.dataset.categoria;
+    mostrarProdutos();
+  });
+});
+
+// qualquer mudança nos filtros atualiza a lista
+[busca, filtroTamanho, filtroCor, filtroOrdem, filtroPreco].forEach(campo => {
+  campo.addEventListener("input", mostrarProdutos);
+});
+
+// apertar enter na busca não pode recarregar a página
+document.getElementById("filtros").addEventListener("submit", e => e.preventDefault());
+
+document.getElementById("limpar").addEventListener("click", () => {
+  busca.value = "";
+  filtroTamanho.value = "";
+  filtroCor.value = "";
+  filtroOrdem.value = "";
+  filtroPreco.value = filtroPreco.max;
+  abas[0].click(); // volta pra aba "Todos" (e já atualiza a lista)
+});
+
+// ---------- carrinho ----------
+
+function atualizarCarrinho() {
+  const itens = document.getElementById("itens");
+  itens.innerHTML = "";
+  let total = 0;
+  let quantidade = 0;
+
+  carrinho.forEach(item => {
+    const p = produtos.find(x => x.id === item.id);
+    total += p.preco * item.qtd;
+    quantidade += item.qtd;
+    itens.innerHTML += `
+      <li class="border-bottom py-2">
+        <div class="d-flex justify-content-between">
+          <span>${p.nome} (${p.tamanho})</span>
+          <strong>${moeda(p.preco * item.qtd)}</strong>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-1">
+          <button type="button" class="btn btn-sm btn-contorno" data-acao="menos" data-id="${p.id}" aria-label="Diminuir quantidade de ${p.nome}">−</button>
+          <span>${item.qtd}</span>
+          <button type="button" class="btn btn-sm btn-contorno" data-acao="mais" data-id="${p.id}" aria-label="Aumentar quantidade de ${p.nome}">+</button>
+          <button type="button" class="btn btn-sm btn-link ms-auto" data-acao="remover" data-id="${p.id}">Remover</button>
+        </div>
+      </li>`;
+  });
+
+  document.getElementById("contador").textContent = quantidade;
+  document.getElementById("carrinho-vazio").hidden = carrinho.length > 0;
+  document.getElementById("finalizar").disabled = carrinho.length === 0;
+  document.getElementById("total").textContent = moeda(total);
+  document.getElementById("total-pix").textContent = moeda(total * (1 - DESCONTO_PIX));
+  document.getElementById("total-3x").textContent = moeda(total / PARCELAS);
+}
+
+// clicou em "Adicionar ao carrinho" (um ouvinte só pra todos os cartões)
+lista.addEventListener("click", e => {
+  const botao = e.target.closest("button[data-id]");
+  if (!botao) return;
+
+  const id = Number(botao.dataset.id);
+  const item = carrinho.find(i => i.id === id);
+  if (item) {
+    item.qtd++;
+  } else {
+    carrinho.push({ id: id, qtd: 1 });
+  }
+  atualizarCarrinho();
+
+  // aviso rápido (toast do bootstrap)
+  const nome = produtos.find(p => p.id === id).nome;
+  document.getElementById("aviso-texto").textContent = nome + " foi adicionado ao carrinho.";
+  bootstrap.Toast.getOrCreateInstance(document.getElementById("aviso")).show();
+});
+
+// botões de dentro do carrinho (mais, menos, remover)
+document.getElementById("itens").addEventListener("click", e => {
+  const botao = e.target.closest("button[data-acao]");
+  if (!botao) return;
+
+  const item = carrinho.find(i => i.id === Number(botao.dataset.id));
+  if (botao.dataset.acao === "mais") item.qtd++;
+  if (botao.dataset.acao === "menos") item.qtd--;
+  if (botao.dataset.acao === "remover") item.qtd = 0;
+
+  carrinho = carrinho.filter(i => i.qtd > 0); // tira quem zerou
+  atualizarCarrinho();
+});
+
+// o pagamento é só simulado nesse projeto
+document.getElementById("finalizar").addEventListener("click", () => {
+  document.getElementById("msg-carrinho").textContent = "Pedido simulado. Neste projeto o pagamento não é processado.";
+});
+
+// ---------- carrossel: botão de pausar ----------
+const carrossel = bootstrap.Carousel.getOrCreateInstance(document.getElementById("carrossel"));
+const btnPausa = document.getElementById("btn-pausa");
+let pausado = false;
+
+btnPausa.addEventListener("click", () => {
+  pausado = !pausado;
+  if (pausado) {
+    carrossel.pause();
+  } else {
+    carrossel.cycle();
+  }
+  btnPausa.textContent = pausado ? "Continuar" : "Pausar";
+  btnPausa.setAttribute("aria-pressed", pausado);
+});
+
+// ---------- formulários (contato e newsletter) ----------
+// OBS: o site é estático (GitHub Pages), então não tem servidor pra receber a mensagem.
+// Aqui só valida e mostra a confirmação. Pra enviar de verdade dá pra usar Formspree ou EmailJS.
+function validarFormulario(form, mensagem, textoOk) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated"); // o bootstrap mostra os erros
+      mensagem.textContent = "";
+      form.querySelector(":invalid").focus(); // foco no primeiro campo com erro
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    mensagem.textContent = textoOk;
+    mensagem.className = "mt-3 mb-0 valid-feedback d-block";
+  });
+}
+validarFormulario(document.getElementById("form-contato"), document.getElementById("msg-contato"), "Mensagem enviada! Responderemos em breve.");
+validarFormulario(document.getElementById("form-news"), document.getElementById("msg-news"), "Cadastro feito! Obrigada por se inscrever.");
+
+// ---------- quando a página abre ----------
+preencherSelect(filtroTamanho, "tamanho");
+preencherSelect(filtroCor, "cor");
+mostrarProdutos();
+atualizarCarrinho();
