@@ -1,0 +1,126 @@
+// acessibilidade.js - opções de acessibilidade (modo escuro, fonte, contraste...)
+// vale pras duas páginas. O que a pessoa escolhe fica salvo no localStorage.
+
+const html = document.documentElement; // a tag <html>
+
+// pega o que estava salvo (ou usa o padrão)
+let tema = localStorage.getItem("tema") ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let fonte = Number(localStorage.getItem("fonte")) || 100; // tamanho da fonte em %
+let contraste = localStorage.getItem("contraste") === "1";
+let sublinhar = localStorage.getItem("sublinhar") === "1";
+let semAnimacao = localStorage.getItem("semAnimacao") === "1";
+
+// aplica tudo no <html> e salva
+function aplicar() {
+  html.setAttribute("data-bs-theme", tema);
+  html.style.fontSize = fonte + "%"; // o site usa rem, então tudo cresce junto
+  html.classList.toggle("alto-contraste", contraste);
+  html.classList.toggle("links-sublinhados", sublinhar);
+  html.classList.toggle("sem-animacao", semAnimacao);
+
+  localStorage.setItem("tema", tema);
+  localStorage.setItem("fonte", fonte);
+  localStorage.setItem("contraste", contraste ? "1" : "0");
+  localStorage.setItem("sublinhar", sublinhar ? "1" : "0");
+  localStorage.setItem("semAnimacao", semAnimacao ? "1" : "0");
+
+  // atualiza o painel (se ele já existir)
+  const valor = document.getElementById("fonte-valor");
+  if (valor) {
+    valor.textContent = fonte + "%";
+    document.getElementById("opt-escuro").checked = tema === "dark";
+    document.getElementById("opt-contraste").checked = contraste;
+    document.getElementById("opt-sublinhar").checked = sublinhar;
+    document.getElementById("opt-animacao").checked = semAnimacao;
+  }
+}
+
+aplicar(); // roda já no head, antes da página aparecer (evita piscar)
+
+// monta o painel quando o html terminar de carregar
+document.addEventListener("DOMContentLoaded", () => {
+  const painel = document.createElement("div");
+  painel.className = "offcanvas offcanvas-end";
+  painel.id = "painel-acessibilidade";
+  painel.tabIndex = -1;
+  painel.setAttribute("aria-labelledby", "titulo-acessibilidade");
+  painel.innerHTML = `
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="titulo-acessibilidade">Acessibilidade</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar painel de acessibilidade"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="opt-escuro">
+        <label class="form-check-label" for="opt-escuro">Modo escuro</label>
+      </div>
+
+      <p class="mb-1" id="rotulo-fonte">Tamanho do texto: <strong id="fonte-valor"></strong></p>
+      <div class="btn-group painel-fonte mb-3" role="group" aria-labelledby="rotulo-fonte">
+        <button type="button" class="btn btn-contorno" id="fonte-menos" aria-label="Diminuir texto">A−</button>
+        <button type="button" class="btn btn-contorno" id="fonte-normal" aria-label="Tamanho normal do texto">A</button>
+        <button type="button" class="btn btn-contorno" id="fonte-mais" aria-label="Aumentar texto">A+</button>
+      </div>
+
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="opt-contraste">
+        <label class="form-check-label" for="opt-contraste">Alto contraste</label>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="opt-sublinhar">
+        <label class="form-check-label" for="opt-sublinhar">Sublinhar links</label>
+      </div>
+      <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" role="switch" id="opt-animacao">
+        <label class="form-check-label" for="opt-animacao">Reduzir animações</label>
+      </div>
+
+      <button type="button" class="btn btn-contorno" id="opt-restaurar">Restaurar padrão</button>
+    </div>`;
+  document.body.appendChild(painel);
+
+  // o que acontece quando mexe em cada opção
+  document.getElementById("opt-escuro").addEventListener("change", e => {
+    tema = e.target.checked ? "dark" : "light";
+    aplicar();
+  });
+  document.getElementById("opt-contraste").addEventListener("change", e => {
+    contraste = e.target.checked;
+    aplicar();
+  });
+  document.getElementById("opt-sublinhar").addEventListener("change", e => {
+    sublinhar = e.target.checked;
+    aplicar();
+  });
+  document.getElementById("opt-animacao").addEventListener("change", e => {
+    semAnimacao = e.target.checked;
+    aplicar();
+  });
+
+  // fonte: vai de 75% até 150%, de 12,5 em 12,5
+  document.getElementById("fonte-mais").addEventListener("click", () => {
+    if (fonte < 150) fonte += 12.5;
+    aplicar();
+  });
+  document.getElementById("fonte-menos").addEventListener("click", () => {
+    if (fonte > 75) fonte -= 12.5;
+    aplicar();
+  });
+  document.getElementById("fonte-normal").addEventListener("click", () => {
+    fonte = 100;
+    aplicar();
+  });
+
+  // volta tudo pro padrão
+  document.getElementById("opt-restaurar").addEventListener("click", () => {
+    tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    fonte = 100;
+    contraste = false;
+    sublinhar = false;
+    semAnimacao = false;
+    aplicar();
+  });
+
+  aplicar(); // atualiza o painel com os valores salvos
+});
