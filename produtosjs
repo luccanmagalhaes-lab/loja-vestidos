@@ -1,0 +1,19 @@
+// produtos.js - lista dos vestidos da loja
+// pra adicionar um vestido é só copiar uma linha e mudar os valores
+// categoria: "Longo", "Midi" ou "Curto" (as abas usam isso)
+// tamanho: "P", "M" ou "G"
+// novo: true mostra a etiqueta "Novo"
+// as imagens por enquanto são ilustrações, trocar pelas fotos reais depois
+
+const produtos = [
+  { id: 1,  nome: "Vestido Aurora",    categoria: "Longo", tamanho: "M", cor: "Vinho",   preco: 489.90, novo: true,  imagem: "imagens/vestido-1.svg" },
+  { id: 2,  nome: "Vestido Helena",    categoria: "Longo", tamanho: "G", cor: "Azul",    preco: 559.00, novo: false, imagem: "imagens/vestido-2.svg" },
+  { id: 3,  nome: "Vestido Isabela",   categoria: "Midi",  tamanho: "P", cor: "Verde",   preco: 329.90, novo: false, imagem: "imagens/vestido-3.svg" },
+  { id: 4,  nome: "Vestido Valentina", categoria: "Midi",  tamanho: "M", cor: "Rosa",    preco: 359.00, novo: true,  imagem: "imagens/vestido-4.svg" },
+  { id: 5,  nome: "Vestido Lara",      categoria: "Curto", tamanho: "P", cor: "Preto",   preco: 249.90, novo: false, imagem: "imagens/vestido-5.svg" },
+  { id: 6,  nome: "Vestido Cecília",   categoria: "Curto", tamanho: "M", cor: "Dourado", preco: 279.00, novo: false, imagem: "imagens/vestido-6.svg" },
+  { id: 7,  nome: "Vestido Beatriz",   categoria: "Longo", tamanho: "P", cor: "Verde",   preco: 649.90, novo: true,  imagem: "imagens/vestido-7.svg" },
+  { id: 8,  nome: "Vestido Marina",    categoria: "Midi",  tamanho: "G", cor: "Azul",    preco: 399.00, novo: false, imagem: "imagens/vestido-8.svg" },
+  { id: 9,  nome: "Vestido Olívia",    categoria: "Longo", tamanho: "G", cor: "Preto",   preco: 729.00, novo: false, imagem: "imagens/vestido-9.svg" },
+  { id: 10, nome: "Vestido Sofia",     categoria: "Curto", tamanho: "G", cor: "Rosa",    preco: 219.90, novo: false, imagem: "imagens/vestido-10.svg" }
+];
