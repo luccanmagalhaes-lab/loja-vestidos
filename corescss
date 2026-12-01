@@ -1,0 +1,227 @@
+/* estilo.css - meu css, fica por cima do bootstrap */
+
+/* paleta de cores do site */
+:root {
+  --vinho: #8E2A52;          /* botões e logo */
+  --vinho-escuro: #6D1D3D;   /* botão com o mouse em cima */
+  --dourado: #C9A45C;        /* botão do banner */
+  --dourado-escuro: #B8914A; /* dourado com o mouse em cima */
+  --marrom-escuro: #2A1F24;  /* texto e rodapé */
+  --off-white: #FFFAF7;      /* fundo */
+  --cinza: #6B5B61;          /* textos menores */
+}
+
+/* modo claro: troco as variáveis do bootstrap pelas minhas cores */
+:root,
+[data-bs-theme="light"] {
+  --bs-body-bg: #FFFAF7;
+  --bs-body-bg-rgb: 255, 250, 247;
+  --bs-body-color: #2A1F24;
+  --bs-body-color-rgb: 42, 31, 36;
+  --bs-secondary-color: #6B5B61;
+  --bs-secondary-bg: #F6EDEF;
+  --bs-tertiary-bg: #F6EDEF;
+  --bs-border-color: #E6D8DC;
+  --bs-link-color: #8E2A52;
+  --bs-link-color-rgb: 142, 42, 82;
+  --bs-link-hover-color: #6D1D3D;
+  --bs-heading-color: #2A1F24;
+  --bs-body-font-family: Georgia, "Times New Roman", serif;
+  --card-bg: #FFFFFF;
+  --foto-bg: #F3E6EA;
+  --vinho-texto: #8E2A52; /* vinho usado em texto (logo e links) */
+}
+
+/* modo escuro (o acessibilidade.js coloca data-bs-theme="dark" no html)
+   contrastes: texto 17,48 | cinza claro 9,87 | vinho claro 7,41 | dourado 7,71 */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1B1418;
+  --bs-body-bg-rgb: 27, 20, 24;
+  --bs-body-color: #FFFAF7;
+  --bs-body-color-rgb: 255, 250, 247;
+  --bs-secondary-color: #C9BCC1;
+  --bs-secondary-bg: #2A1F24;
+  --bs-tertiary-bg: #2A1F24;
+  --bs-border-color: #4A3A41;
+  --bs-link-color: #E58AB0;
+  --bs-link-color-rgb: 229, 138, 176;
+  --bs-link-hover-color: #F2B5CD;
+  --bs-heading-color: #FFFAF7;
+  --card-bg: #2A1F24;
+  --foto-bg: #3A2B32;
+  --vinho-texto: #E58AB0;
+}
+
+/* alto contraste: preto, branco e amarelo (contraste 16,11) */
+html.alto-contraste {
+  --bs-body-bg: #000;
+  --bs-body-bg-rgb: 0, 0, 0;
+  --bs-body-color: #fff;
+  --bs-body-color-rgb: 255, 255, 255;
+  --bs-secondary-color: #fff;
+  --bs-secondary-bg: #000;
+  --bs-tertiary-bg: #000;
+  --bs-border-color: #fff;
+  --bs-link-color: #FFE066;
+  --bs-link-color-rgb: 255, 224, 102;
+  --bs-link-hover-color: #fff;
+  --bs-heading-color: #fff;
+  --card-bg: #000;
+  --foto-bg: #000;
+  --vinho-texto: #FFE066;
+}
+html.alto-contraste .card,
+html.alto-contraste .form-control,
+html.alto-contraste .form-select,
+html.alto-contraste .accordion-item { border: 2px solid #fff; }
+html.alto-contraste .btn-vinho,
+html.alto-contraste .btn-dourado {
+  --bs-btn-bg: #FFE066; --bs-btn-color: #000; --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: #fff; --bs-btn-hover-color: #000;
+}
+html.alto-contraste .btn-close { filter: invert(1) grayscale(100%) brightness(200%) !important; }
+
+/* sublinhar links (opção da acessibilidade) */
+html.links-sublinhados a:not(.btn) { text-decoration: underline !important; }
+
+/* sem animação (opção da acessibilidade, ou se o sistema da pessoa já pedir) */
+html.sem-animacao *, html.sem-animacao *::before, html.sem-animacao *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* botão vinho (texto branco, contraste 8,07 e 11,09 no hover) */
+.btn-vinho {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--vinho);
+  --bs-btn-border-color: var(--vinho);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--vinho-escuro);
+  --bs-btn-hover-border-color: var(--vinho-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--vinho-escuro);
+  --bs-btn-active-border-color: var(--vinho-escuro);
+  --bs-btn-disabled-bg: #6B5B61;
+  --bs-btn-disabled-border-color: #6B5B61;
+  --bs-btn-disabled-color: #fff;
+}
+/* no escuro o vinho some no fundo (contraste 2,24), então coloquei uma borda clara */
+[data-bs-theme="dark"] .btn-vinho { --bs-btn-border-color: #E58AB0; }
+
+/* botão dourado do banner (texto escuro, contraste 6,78) */
+.btn-dourado {
+  --bs-btn-color: #2A1F24;
+  --bs-btn-bg: var(--dourado);
+  --bs-btn-border-color: var(--dourado);
+  --bs-btn-hover-color: #2A1F24;
+  --bs-btn-hover-bg: var(--dourado-escuro);
+  --bs-btn-hover-border-color: var(--dourado-escuro);
+  --bs-btn-active-color: #2A1F24;
+  --bs-btn-active-bg: var(--dourado-escuro);
+}
+
+/* botão só com contorno */
+.btn-contorno {
+  --bs-btn-color: var(--vinho-texto);
+  --bs-btn-border-color: var(--vinho-texto);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--vinho-escuro);
+  --bs-btn-hover-border-color: var(--vinho-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--vinho-escuro);
+}
+
+/* acessibilidade: contorno bem visível quando navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--vinho-texto) !important;
+  outline-offset: 3px;
+}
+
+/* link de pular conteúdo: só aparece quando recebe foco */
+.pular-conteudo {
+  position: absolute; left: -9999px; top: 0; z-index: 2000;
+  background: var(--dourado); color: #2A1F24; padding: .75rem 1rem; font-weight: bold;
+}
+.pular-conteudo:focus { left: 0; }
+
+/* menu */
+.navbar {
+  background: var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+  --bs-navbar-toggler-border-color: var(--bs-border-color);
+}
+.navbar-brand { color: var(--vinho-texto) !important; font-weight: bold; font-size: 1.5rem; }
+.navbar .nav-link { color: var(--bs-body-color); }
+.navbar .nav-link:hover { color: var(--vinho-texto); }
+/* ícone do menu do celular fica escuro por padrão, então inverto no modo escuro */
+[data-bs-theme="dark"] .navbar-toggler-icon,
+html.alto-contraste .navbar-toggler-icon { filter: invert(1); }
+
+/* carrossel */
+.carrossel img { width: 100%; height: clamp(300px, 45vw, 480px); object-fit: cover; }
+.carrossel .carousel-caption {
+  background: rgba(42, 31, 36, .82); color: #FFFAF7; /* fundo escuro pra garantir leitura */
+  border-radius: 8px; padding: 1rem 1.25rem; left: 8%; right: 8%; bottom: 2rem;
+}
+.carrossel .carousel-caption h2 { color: #FFFAF7; font-size: clamp(1.25rem, 3vw, 2rem); }
+.carrossel .btn-pausa { position: absolute; top: .75rem; right: .75rem; z-index: 5; }
+
+/* cartões */
+.card { background: var(--card-bg); border-color: var(--bs-border-color); }
+.card .card-img-top { aspect-ratio: 4 / 5; object-fit: cover; background: var(--foto-bg); }
+.card-produto .preco { font-size: 1.25rem; font-weight: bold; }
+.card-produto .detalhe { color: var(--bs-secondary-color); font-size: .9rem; }
+.card-passo .numero {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--vinho); color: #fff; font-weight: bold;
+}
+.etiqueta-novo { background: var(--dourado); color: #2A1F24; }
+
+/* abas */
+.nav-tabs { --bs-nav-tabs-link-active-bg: var(--card-bg); --bs-nav-tabs-border-color: var(--bs-border-color); }
+.nav-tabs .nav-link { color: var(--bs-body-color); }
+.nav-tabs .nav-link.active { color: var(--vinho-texto); font-weight: bold; border-bottom-color: var(--card-bg); }
+
+/* formulários */
+.form-control, .form-select { background-color: var(--card-bg); }
+.invalid-feedback { color: #B02A37; }
+.valid-feedback { color: #1D6B3A; }
+[data-bs-theme="dark"] .invalid-feedback { color: #FF8A94; }
+[data-bs-theme="dark"] .valid-feedback { color: #6FD39A; }
+
+/* faq */
+.accordion {
+  --bs-accordion-bg: var(--card-bg);
+  --bs-accordion-color: var(--bs-body-color);
+  --bs-accordion-btn-bg: var(--card-bg);
+  --bs-accordion-btn-color: var(--bs-body-color);
+  --bs-accordion-active-bg: var(--bs-secondary-bg);
+  --bs-accordion-active-color: var(--vinho-texto);
+  --bs-accordion-border-color: var(--bs-border-color);
+}
+/* setinha do acordeão em cada modo (o padrão do bootstrap não combinava) */
+.accordion-button::after {
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232A1F24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238E2A52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+[data-bs-theme="dark"] .accordion-button::after {
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFAF7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23E58AB0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+html.alto-contraste .accordion-button::after {
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFE066' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+/* seções e rodapé */
+section { scroll-margin-top: 5rem; } /* o menu fixo não esconde o título */
+.secao-alt { background: var(--bs-secondary-bg); }
+.rodape { background: #2A1F24; color: #E6D8DC; }  /* contraste 11,53 */
+.rodape a { color: #C9A45C; }                     /* dourado no marrom: 6,78 */
+.rodape a:hover { color: #FFFAF7; }
+
+/* login */
+.login-caixa { max-width: 480px; }
