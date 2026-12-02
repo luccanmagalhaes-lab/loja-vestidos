@@ -1,1 +1,6 @@
-# LOJAVeStidoS
+# Loja de Vestidos
+Projeto final da disciplina de Desenvolvimento de Interfaces (2/2026), ministrada pelo Prof. Dr. Felipe Batista da Silva, desenvolvido por Lucca Neves Magalhães (RA: 22604900). O site consiste em uma loja virtual de vestidos criada com foco em usabilidade, identidade visual e acessibilidade.
+# Funcionalidades e Estrutura
+A interface reúne os principais recursos de uma vitrine digital: carrossel de imagens em destaque, abas de pesquisa para facilitar a busca por modelos, cartões de produtos, cartões explicativos, seção de contato com formulário, página de login e rodapé. O projeto também aplica análise de contraste seguindo o padrão WCAG e conta com recursos de acessibilidade que permitem alternar entre modo claro e escuro e aumentar o tamanho das fontes.
+# Desenvolvimento e Como Acessar
+# O site foi construído passo a passo utilizando HTML para a estruturação das páginas, CSS para a estilização visual e JavaScript para as funções interativas e de acessibilidade. Todo o projeto está versionado no GitHub ([https://github.com/luccanmagalhaes-lab/loja-vestidos](https://github.com/luccanmagalhaes-lab/loja-vestidos)). Para visualizar o site, basta baixar ou clonar o repositório e abrir o arquivo index.html diretamente no navegador.   
