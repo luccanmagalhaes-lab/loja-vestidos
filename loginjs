@@ -1,57 +1,15 @@
-// login.js - js da página de login (login.html)
-// ATENÇÃO: é só uma simulação. Login de verdade precisa de um servidor
-// pra conferir a senha, e senha nunca deve ser guardada no navegador.
+/* ==========================================================
+   produtos.js — apenas os DADOS do catálogo.
+   Para usar foto real: coloque o arquivo na pasta "imagens/"
+   com o mesmo nome do campo "imagem" abaixo.
+   Se a foto não existir, o site desenha um vestido no lugar.
+   ========================================================== */
 
-// botão de mostrar/ocultar senha: cada botão guarda em data-alvo o id do campo
-document.querySelectorAll("button[data-alvo]").forEach(botao => {
-  botao.addEventListener("click", () => {
-    const campo = document.getElementById(botao.dataset.alvo);
-    const mostrando = campo.type === "text";
-    campo.type = mostrando ? "password" : "text";
-    botao.textContent = mostrando ? "Mostrar" : "Ocultar";
-    botao.setAttribute("aria-label", mostrando ? "Mostrar senha" : "Ocultar senha");
-    botao.setAttribute("aria-pressed", !mostrando);
-  });
-});
-
-// validação dos formulários (mesma ideia do site principal)
-function validarFormulario(form, mensagem, textoOk) {
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.classList.add("was-validated");
-      mensagem.textContent = "";
-      form.querySelector(":invalid").focus();
-      return;
-    }
-    form.reset();
-    form.classList.remove("was-validated");
-    mensagem.textContent = textoOk;
-    mensagem.className = "mt-3 mb-0 valid-feedback d-block";
-  });
-}
-validarFormulario(document.getElementById("form-login"), document.getElementById("msg-login"), "Login simulado com sucesso. Nenhum dado foi enviado.");
-validarFormulario(document.getElementById("form-criar"), document.getElementById("msg-criar"), "Conta simulada criada. Nenhum dado foi enviado.");
-
-// "repita a senha" tem que ser igual à senha
-// setCustomValidity deixa o campo inválido enquanto os dois forem diferentes
-const senha = document.getElementById("n-senha");
-const senha2 = document.getElementById("n-senha2");
-
-function conferirSenhas() {
-  if (senha.value === senha2.value) {
-    senha2.setCustomValidity("");
-  } else {
-    senha2.setCustomValidity("As senhas precisam ser iguais.");
-  }
-}
-senha.addEventListener("input", conferirSenhas);
-senha2.addEventListener("input", conferirSenhas);
-
-// esqueci minha senha (não funciona de verdade, é demonstração)
-document.getElementById("esqueci").addEventListener("click", e => {
-  e.preventDefault();
-  const msg = document.getElementById("msg-login");
-  msg.textContent = "Recuperação de senha não está ativa nesta versão de demonstração.";
-  msg.className = "mt-3 mb-0";
-});
+const produtos = [
+  { id: 1, nome: "Vestido Aurora",    categoria: "Longo",     preco: 459.90, cor: "#c2185b", imagem: "imagens/vestido1.jpg" },
+  { id: 2, nome: "Vestido Safira",    categoria: "Madrinha",  preco: 389.90, cor: "#1e4d8c", imagem: "imagens/vestido2.jpg" },
+  { id: 3, nome: "Vestido Esmeralda", categoria: "Longo",     preco: 520.00, cor: "#1b7a5a", imagem: "imagens/vestido3.jpg" },
+  { id: 4, nome: "Vestido Pérola",    categoria: "Formatura", preco: 599.90, cor: "#d9b8a8", imagem: "imagens/vestido4.jpg" },
+  { id: 5, nome: "Vestido Rubi",      categoria: "Curto",     preco: 279.90, cor: "#b3001b", imagem: "imagens/vestido5.jpg" },
+  { id: 6, nome: "Vestido Ametista",  categoria: "Madrinha",  preco: 410.00, cor: "#6a3d9a", imagem: "imagens/vestido6.jpg" }
+];
