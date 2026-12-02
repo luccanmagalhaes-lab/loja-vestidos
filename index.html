@@ -3,396 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Célia Neves | Vestidos de festa</title>
-  <meta name="description" content="Vestidos de festa longos, midi e curtos. Pix com desconto e parcelamento em 3x.">
+  <title>Célia Neves | Vestidos de Festa</title>
 
-  <!-- bootstrap (framework de css) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <!-- meu css, vem depois do bootstrap pra poder sobrescrever -->
-  <link rel="stylesheet" href="cores.css">
-  <!-- esse js fica no head pro modo escuro já abrir certo -->
-  <script src="acessibilidade.js"></script>
+  <!-- Framework CSS: Bootstrap (usado para grid e botões) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fontes do Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Nosso CSS (vem depois do Bootstrap para poder sobrescrever) -->
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 
-  <!-- link pra quem usa teclado pular o menu -->
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="logo">Célia Neves</h1>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#adicionar">Adicionar vestido</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- menu -->
-  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Menu principal">
+  <!-- ===== BANNER PRINCIPAL ===== -->
+  <section class="hero">
     <div class="container">
-      <a class="navbar-brand" href="#inicio">Célia Neves</a>
+      <p class="hero-sub">Vestidos de festa</p>
+      <h2>Elegância para cada momento especial</h2>
+      <a href="#catalogo" class="btn btn-rosa btn-lg">Ver coleção</a>
+    </div>
+  </section>
 
-      <!-- botão do menu no celular -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-              aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar o menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+  <!-- ===== CATÁLOGO ===== -->
+  <main class="container" id="catalogo">
+    <h2 class="titulo-secao">Nossa coleção</h2>
 
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="#vestidos">Vestidos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#como-comprar">Como comprar</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">Dúvidas</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
-        </ul>
-        <div class="d-flex flex-wrap gap-2">
-          <!-- abre o painel de acessibilidade (o painel é criado pelo acessibilidade.js) -->
-          <button class="btn btn-contorno" type="button" data-bs-toggle="offcanvas" data-bs-target="#painel-acessibilidade">Acessibilidade</button>
-          <a class="btn btn-contorno" href="login.html">Entrar</a>
-          <button class="btn btn-vinho" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinho">
-            Carrinho (<span id="contador">0</span>)
-          </button>
-        </div>
+    <!-- Filtros: busca por nome + categoria -->
+    <div class="row g-2 mb-4">
+      <div class="col-md-8">
+        <input type="search" id="busca" class="form-control" placeholder="Buscar vestido...">
+      </div>
+      <div class="col-md-4">
+        <select id="filtro-categoria" class="form-select">
+          <option value="todas">Todas as categorias</option>
+          <option value="Longo">Longo</option>
+          <option value="Curto">Curto</option>
+          <option value="Madrinha">Madrinha</option>
+          <option value="Formatura">Formatura</option>
+        </select>
       </div>
     </div>
-  </nav>
 
-  <main id="conteudo">
-    <!-- h1 escondido, só leitor de tela lê -->
-    <h1 class="visually-hidden">Célia Neves, vestidos de festa</h1>
-
-    <!-- carrossel -->
-    <section id="inicio" class="carrossel position-relative" aria-label="Destaques da loja">
-      <div id="carrossel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
-
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
-
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="imagens/banner-1.svg" alt="Vestido longo dourado em fundo vinho">
-            <div class="carousel-caption">
-              <h2>O vestido certo para a sua festa</h2>
-              <p>Pague no Pix com 10% de desconto.</p>
-              <a class="btn btn-dourado" href="#vestidos">Ver vestidos</a>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="imagens/banner-2.svg" alt="Vestido midi claro em fundo vinho">
-            <div class="carousel-caption">
-              <h2>Parcele em até 3x sem juros</h2>
-              <p>Escolha com calma e compre sem pesar no bolso.</p>
-              <a class="btn btn-dourado" href="#vestidos">Escolher meu vestido</a>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="imagens/banner-3.svg" alt="Vestido curto rosa em fundo azul">
-            <div class="carousel-caption">
-              <h2>Receba novidades por e-mail</h2>
-              <p>Cadastre-se na newsletter e veja os novos modelos primeiro.</p>
-              <a class="btn btn-dourado" href="#newsletter">Quero receber</a>
-            </div>
-          </div>
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Slide anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carrossel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Próximo slide</span>
-        </button>
-
-        <!-- botão de pausar (movimento automático precisa poder parar) -->
-        <button class="btn btn-sm btn-dourado btn-pausa" type="button" id="btn-pausa" aria-pressed="false">Pausar</button>
-      </div>
-    </section>
-
-    <!-- cartões explicativos: vantagens -->
-    <section class="py-5" aria-labelledby="titulo-vantagens">
-      <div class="container">
-        <h2 id="titulo-vantagens" class="mb-4">Por que comprar aqui</h2>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card h-100"><div class="card-body">
-              <h3 class="h5 card-title">Desconto no Pix</h3>
-              <p class="card-text">Pagando no Pix você ganha 10% de desconto no total do carrinho.</p>
-            </div></div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100"><div class="card-body">
-              <h3 class="h5 card-title">Parcelamento em 3x</h3>
-              <p class="card-text">No cartão, divida a compra em 3 parcelas iguais, sem juros.</p>
-            </div></div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100"><div class="card-body">
-              <h3 class="h5 card-title">Newsletter</h3>
-              <p class="card-text">Receba por e-mail os vestidos novos e as promoções da loja.</p>
-            </div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- pesquisa + produtos -->
-    <section id="vestidos" class="py-5 secao-alt" aria-labelledby="titulo-vestidos">
-      <div class="container">
-        <h2 id="titulo-vestidos" class="mb-4">Vestidos</h2>
-
-        <!-- abas de pesquisa (cada uma filtra por categoria) -->
-        <ul class="nav nav-tabs mb-3" id="abas" role="tablist" aria-label="Categorias de vestidos">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" type="button" role="tab" data-categoria="" aria-selected="true" aria-controls="lista">Todos</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" type="button" role="tab" data-categoria="Longo" aria-selected="false" aria-controls="lista">Longos</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" type="button" role="tab" data-categoria="Midi" aria-selected="false" aria-controls="lista">Midi</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" type="button" role="tab" data-categoria="Curto" aria-selected="false" aria-controls="lista">Curtos</button>
-          </li>
-        </ul>
-
-        <!-- busca e filtros -->
-        <form class="row g-3 align-items-end mb-4" id="filtros" role="search" aria-label="Pesquisar vestidos">
-          <div class="col-md-4">
-            <label for="busca" class="form-label">Pesquisar</label>
-            <input type="search" class="form-control" id="busca" placeholder="Ex.: longo, azul, Aurora">
-          </div>
-          <div class="col-6 col-md-2">
-            <label for="f-tamanho" class="form-label">Tamanho</label>
-            <select class="form-select" id="f-tamanho"><option value="">Todos</option></select>
-          </div>
-          <div class="col-6 col-md-2">
-            <label for="f-cor" class="form-label">Cor</label>
-            <select class="form-select" id="f-cor"><option value="">Todas</option></select>
-          </div>
-          <div class="col-6 col-md-2">
-            <label for="f-ordem" class="form-label">Ordenar</label>
-            <select class="form-select" id="f-ordem">
-              <option value="">Padrão</option>
-              <option value="menor">Menor preço</option>
-              <option value="maior">Maior preço</option>
-            </select>
-          </div>
-          <div class="col-6 col-md-2">
-            <button type="button" class="btn btn-contorno w-100" id="limpar">Limpar filtros</button>
-          </div>
-          <div class="col-12">
-            <label for="f-preco" class="form-label">Preço máximo: <output id="preco-valor" for="f-preco">R$ 1.000,00</output></label>
-            <input type="range" class="form-range" id="f-preco" min="100" max="1000" step="50" value="1000">
-          </div>
-        </form>
-
-        <p id="resultado" role="status" class="text-body-secondary"></p>
-
-        <!-- os cartões dos vestidos são criados aqui pelo principal.js -->
-        <div class="row g-4" id="lista" role="tabpanel" aria-label="Lista de vestidos"></div>
-      </div>
-    </section>
-
-    <!-- como comprar (cartões em passos) -->
-    <section id="como-comprar" class="py-5" aria-labelledby="titulo-comprar">
-      <div class="container">
-        <h2 id="titulo-comprar" class="mb-4">Como comprar</h2>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card card-passo h-100"><div class="card-body">
-              <span class="numero mb-2" aria-hidden="true">1</span>
-              <h3 class="h5 card-title">Escolha</h3>
-              <p class="card-text">Use as abas e os filtros para achar o vestido por categoria, tamanho, cor e preço.</p>
-            </div></div>
-          </div>
-          <div class="col-md-4">
-            <div class="card card-passo h-100"><div class="card-body">
-              <span class="numero mb-2" aria-hidden="true">2</span>
-              <h3 class="h5 card-title">Adicione ao carrinho</h3>
-              <p class="card-text">Confira os itens e veja o total no Pix e em 3x.</p>
-            </div></div>
-          </div>
-          <div class="col-md-4">
-            <div class="card card-passo h-100"><div class="card-body">
-              <span class="numero mb-2" aria-hidden="true">3</span>
-              <h3 class="h5 card-title">Pague do seu jeito</h3>
-              <p class="card-text">Pix com 10% de desconto ou cartão em até 3x sem juros.</p>
-            </div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- perguntas frequentes (acordeão do bootstrap) -->
-    <section id="faq" class="py-5 secao-alt" aria-labelledby="titulo-faq">
-      <div class="container">
-        <h2 id="titulo-faq" class="mb-4">Perguntas frequentes</h2>
-        <div class="accordion" id="acordeao">
-          <div class="accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Qual é o desconto no Pix?</button>
-            </h3>
-            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#acordeao">
-              <div class="accordion-body">10% sobre o valor total do carrinho.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Posso parcelar?</button>
-            </h3>
-            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#acordeao">
-              <div class="accordion-body">Sim, em até 3x sem juros no cartão.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Como escolho o tamanho?</button>
-            </h3>
-            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#acordeao">
-              <div class="accordion-body">Use o filtro de tamanho. Se tiver dúvida, mande uma mensagem pelo formulário de contato antes de comprar.</div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Como deixo o site mais fácil de ler?</button>
-            </h3>
-            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#acordeao">
-              <div class="accordion-body">Clique em "Acessibilidade" no menu. Dá para ativar o modo escuro, aumentar o texto, usar alto contraste, sublinhar links ou reduzir animações.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- contato -->
-    <section id="contato" class="py-5" aria-labelledby="titulo-contato">
-      <div class="container">
-        <h2 id="titulo-contato" class="mb-4">Contato</h2>
-        <div class="row g-4">
-          <div class="col-lg-7">
-            <!-- novalidate: a validação é feita pelo bootstrap + principal.js -->
-            <form id="form-contato" novalidate>
-              <div class="mb-3">
-                <label for="c-nome" class="form-label">Nome</label>
-                <input type="text" class="form-control" id="c-nome" autocomplete="name" required minlength="3">
-                <div class="invalid-feedback">Digite seu nome (pelo menos 3 letras).</div>
-              </div>
-              <div class="mb-3">
-                <label for="c-email" class="form-label">E-mail</label>
-                <input type="email" class="form-control" id="c-email" autocomplete="email" placeholder="voce@email.com" required>
-                <div class="invalid-feedback">Digite um e-mail válido, como voce@email.com.</div>
-              </div>
-              <div class="mb-3">
-                <label for="c-assunto" class="form-label">Assunto</label>
-                <select class="form-select" id="c-assunto" required>
-                  <option value="">Escolha...</option>
-                  <option>Dúvida sobre tamanho</option>
-                  <option>Dúvida sobre um vestido</option>
-                  <option>Pagamento</option>
-                  <option>Outro assunto</option>
-                </select>
-                <div class="invalid-feedback">Escolha um assunto.</div>
-              </div>
-              <div class="mb-3">
-                <label for="c-mensagem" class="form-label">Mensagem</label>
-                <textarea class="form-control" id="c-mensagem" rows="4" required minlength="10"></textarea>
-                <div class="invalid-feedback">Escreva sua mensagem (pelo menos 10 letras).</div>
-              </div>
-              <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox" id="c-aceite" required>
-                <label class="form-check-label" for="c-aceite">Aceito que a loja use meus dados para responder esta mensagem.</label>
-                <div class="invalid-feedback">É preciso aceitar para enviar.</div>
-              </div>
-              <button type="submit" class="btn btn-vinho">Enviar mensagem</button>
-              <p id="msg-contato" role="status" class="mt-3 mb-0"></p>
-            </form>
-          </div>
-
-          <!-- TROCAR pelos dados reais da loja -->
-          <div class="col-lg-5">
-            <div class="card"><div class="card-body">
-              <h3 class="h5 card-title">Fale com a loja</h3>
-              <p class="mb-1">Telefone: (00) 00000-0000</p>
-              <p class="mb-1">E-mail: contato@exemplo.com</p>
-              <p class="mb-0">Endereço: rua e cidade da loja</p>
-            </div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- newsletter -->
-    <section id="newsletter" class="py-5 secao-alt" aria-labelledby="titulo-news">
-      <div class="container">
-        <h2 id="titulo-news">Receba novidades</h2>
-        <p>Cadastre seu e-mail e saiba primeiro dos novos vestidos e promoções.</p>
-        <form id="form-news" class="row g-2 align-items-start" novalidate>
-          <div class="col-md-6">
-            <label for="email-news" class="form-label">E-mail</label>
-            <input type="email" class="form-control" id="email-news" placeholder="voce@email.com" autocomplete="email" required>
-            <div class="invalid-feedback">Digite um e-mail válido, como voce@email.com.</div>
-          </div>
-          <div class="col-md-auto align-self-end">
-            <button type="submit" class="btn btn-vinho">Cadastrar</button>
-          </div>
-          <p id="msg-news" role="status" class="mt-2 mb-0"></p>
-        </form>
-      </div>
-    </section>
+    <!-- O JavaScript insere os cards aqui dentro -->
+    <div class="row g-4" id="lista-vestidos"></div>
+    <p id="sem-resultado" class="text-center text-muted" hidden>Nenhum vestido encontrado.</p>
   </main>
 
-  <!-- rodapé -->
-  <footer class="rodape py-4">
-    <div class="container">
-      <div class="row g-3">
-        <div class="col-md-4">
-          <p class="h5 mb-1">Célia Neves</p>
-          <p class="mb-0">Vestidos de festa.</p>
-        </div>
-        <div class="col-md-4">
-          <p class="fw-bold mb-1">Navegue</p>
-          <ul class="list-unstyled mb-0">
-            <li><a href="#vestidos">Vestidos</a></li>
-            <li><a href="#faq">Dúvidas</a></li>
-            <li><a href="#contato">Contato</a></li>
-            <li><a href="login.html">Entrar</a></li>
-          </ul>
-        </div>
-        <div class="col-md-4">
-          <p class="fw-bold mb-1">Pagamento</p>
-          <p class="mb-0">Pix com 10% de desconto ou 3x sem juros no cartão.</p>
-        </div>
+  <!-- ===== FORMULÁRIO: ADICIONAR VESTIDO COM FOTO ===== -->
+  <section class="container secao-form" id="adicionar">
+    <h2 class="titulo-secao">Adicionar vestido</h2>
+    <form id="form-vestido" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="nome">Nome</label>
+        <input type="text" id="nome" class="form-control" required>
       </div>
-      <hr>
-      <p class="mb-0 small">© 2026 Célia Neves. Projeto de Desenvolvimento de Interfaces.</p>
-    </div>
+      <div class="col-md-3">
+        <label class="form-label" for="preco">Preço (R$)</label>
+        <input type="number" id="preco" class="form-control" min="0" step="0.01" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="categoria">Categoria</label>
+        <select id="categoria" class="form-select">
+          <option>Longo</option><option>Curto</option>
+          <option>Madrinha</option><option>Formatura</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="foto">Foto do vestido</label>
+        <input type="file" id="foto" class="form-control" accept="image/*" required>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-rosa">Adicionar ao catálogo</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== RODAPÉ / CONTATO ===== -->
+  <footer class="rodape" id="contato">
+    <p>Célia Neves · Vestidos de Festa</p>
+    <p>WhatsApp: (61) 90000-0000 · Brasília, DF</p>
   </footer>
 
-  <!-- carrinho (painel lateral do bootstrap) -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="carrinho" aria-labelledby="titulo-carrinho">
-    <div class="offcanvas-header">
-      <h2 class="offcanvas-title h5" id="titulo-carrinho">Seu carrinho</h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar carrinho"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column">
-      <p id="carrinho-vazio" class="text-body-secondary">Seu carrinho está vazio.</p>
-      <ul class="list-unstyled" id="itens"></ul>
-      <div class="mt-auto">
-        <p class="mb-1">Total: <strong id="total">R$ 0,00</strong></p>
-        <p class="mb-1">No Pix (10% off): <strong id="total-pix">R$ 0,00</strong></p>
-        <p class="mb-3">Em 3x de: <strong id="total-3x">R$ 0,00</strong></p>
-        <button type="button" class="btn btn-vinho w-100" id="finalizar" disabled>Finalizar compra</button>
-        <p id="msg-carrinho" role="status" class="small mt-2 mb-0"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- aviso rápido "adicionado ao carrinho" -->
-  <div class="toast-container position-fixed bottom-0 start-0 p-3">
-    <div id="aviso" class="toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2500">
-      <div class="toast-body" id="aviso-texto"></div>
-    </div>
-  </div>
-
-  <!-- js do bootstrap tem que vir antes do meu -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="produtos.js"></script>
-  <script src="principal.js"></script>
+  <!-- Os dados vêm primeiro; a lógica usa esses dados depois -->
+  <script src="js/produtos.js"></script>
+  <script src="js/principal.js"></script>
 </body>
 </html>
